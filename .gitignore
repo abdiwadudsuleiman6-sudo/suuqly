@@ -3,4 +3,7 @@ dist/
 server/data/db.json
 server/uploads/
 .env
+server/.env
+.env.local
+.env.*.local
 *.log

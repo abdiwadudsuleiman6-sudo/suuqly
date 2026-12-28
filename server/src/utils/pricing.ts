@@ -1,4 +1,4 @@
-import { GarissaZone, PriceTier } from '../types.js';
+import { GarissaZone, PriceTier } from '../types';
 
 export const GARISSA_DELIVERY_FEES: Record<GarissaZone, number> = {
   'Garissa Town': 150,
@@ -15,6 +15,13 @@ export const GARISSA_ZONES: GarissaZone[] = [
   'Sankuri',
   'Medina',
 ];
+
+export const DEFAULT_PRODUCT_IMAGE =
+  'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80';
+export const DEFAULT_SUPPLIER_LOGO =
+  'https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=200&q=80';
+export const DEFAULT_SUPPLIER_BANNER =
+  'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80';
 
 export function getEffectiveUnitPrice(
   unitPriceKes: number,

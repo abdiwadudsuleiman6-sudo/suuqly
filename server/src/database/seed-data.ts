@@ -1,23 +1,7 @@
-import bcrypt from 'bcryptjs';
-import fs from 'fs';
-import { JSONFilePreset } from 'lowdb/node';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { DatabaseSchema, Product, Review, RFQ, Supplier, User } from '../types.js';
-import { ensureSeedAssets } from './seedAssets.js';
+﻿import bcrypt from 'bcryptjs';
+import { DatabaseSchema, Product, Review, RFQ, Supplier, User } from '../types';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const SERVER_ROOT = path.resolve(__dirname, '../..');
-const DATA_DIR = path.join(SERVER_ROOT, 'data');
-const DB_PATH = path.join(DATA_DIR, 'db.json');
-export const UPLOADS_DIR = path.join(SERVER_ROOT, 'uploads');
-
-type LowDbInstance = Awaited<ReturnType<typeof JSONFilePreset<DatabaseSchema>>>;
-
-let dbInstance: LowDbInstance | null = null;
-
-function createSeedData(): DatabaseSchema {
+export function createSeedData(): DatabaseSchema {
   const now = new Date().toISOString();
   const adminHash = bcrypt.hashSync('Admin123!', 10);
   const sellerHash = bcrypt.hashSync('Seller123!', 10);
@@ -199,7 +183,7 @@ function createSeedData(): DatabaseSchema {
       address: 'Posta Road, Opposite Equity Bank, Garissa Town',
       phone: '254722310110',
       email: 'seller1@suuqly.co.ke',
-      openingHours: 'Mon–Sat 7:30 AM – 6:30 PM',
+      openingHours: 'Monâ€“Sat 7:30 AM â€“ 6:30 PM',
       isOpen: true,
       verified: true,
       verificationStatus: 'verified',
@@ -224,7 +208,7 @@ function createSeedData(): DatabaseSchema {
       address: 'Bula Iftin Dairy Plaza, Plot 22',
       phone: '254712445566',
       email: 'seller2@suuqly.co.ke',
-      openingHours: 'Daily 6:00 AM – 8:00 PM',
+      openingHours: 'Daily 6:00 AM â€“ 8:00 PM',
       isOpen: true,
       verified: true,
       verificationStatus: 'verified',
@@ -249,7 +233,7 @@ function createSeedData(): DatabaseSchema {
       address: 'Suuq Mugdi Arcade, Shop 19, Garissa Ndogo',
       phone: '254724556677',
       email: 'alnoor@suuqly.co.ke',
-      openingHours: 'Mon–Sun 8:00 AM – 8:30 PM',
+      openingHours: 'Monâ€“Sun 8:00 AM â€“ 8:30 PM',
       isOpen: true,
       verified: true,
       verificationStatus: 'verified',
@@ -274,7 +258,7 @@ function createSeedData(): DatabaseSchema {
       address: 'Medina Industrial Yard, Bypass Road',
       phone: '254725667788',
       email: 'iftinbuilders@suuqly.co.ke',
-      openingHours: 'Mon–Sat 7:00 AM – 6:00 PM',
+      openingHours: 'Monâ€“Sat 7:00 AM â€“ 6:00 PM',
       isOpen: true,
       verificationStatus: 'verified',
       verified: true,
@@ -299,7 +283,7 @@ function createSeedData(): DatabaseSchema {
       address: 'Sankuri Livestock Market Annex, Block C',
       phone: '254726778899',
       email: 'sankuri@suuqly.co.ke',
-      openingHours: 'Mon–Sat 6:30 AM – 5:30 PM',
+      openingHours: 'Monâ€“Sat 6:30 AM â€“ 5:30 PM',
       isOpen: true,
       verified: true,
       verificationStatus: 'verified',
@@ -316,15 +300,15 @@ function createSeedData(): DatabaseSchema {
       ownerId: 'usr-seller-6',
       name: 'NorthEastern Cargo & Boda Logistics',
       slug: 'northeastern-cargo-boda-logistics',
-      tagline: 'Daily Nairobi–Garissa freight consolidation & fast last-mile boda delivery',
+      tagline: 'Daily Nairobiâ€“Garissa freight consolidation & fast last-mile boda delivery',
       description:
         'Reliable B2B cargo consolidation from Nairobi Eastleigh & Industrial Area to Garissa, plus GPS-tracked boda fleet passes for local merchant dispatch.',
       category: 'local-services-transport',
       neighborhood: 'Garissa Town',
-      address: 'Garissa–Mwingi Highway Transit Hub, Bay 4',
+      address: 'Garissaâ€“Mwingi Highway Transit Hub, Bay 4',
       phone: '254727889900',
       email: 'cargo@suuqly.co.ke',
-      openingHours: 'Daily 6:00 AM – 9:00 PM',
+      openingHours: 'Daily 6:00 AM â€“ 9:00 PM',
       isOpen: true,
       verified: true,
       verificationStatus: 'verified',
@@ -349,7 +333,7 @@ function createSeedData(): DatabaseSchema {
       address: 'Bula Iftin Agro Lane, Plot 7',
       phone: '254728990011',
       email: 'modogashe@suuqly.co.ke',
-      openingHours: 'Mon–Sat 7:30 AM – 6:00 PM',
+      openingHours: 'Monâ€“Sat 7:30 AM â€“ 6:00 PM',
       isOpen: true,
       verified: false,
       verificationStatus: 'pending',
@@ -442,7 +426,7 @@ function createSeedData(): DatabaseSchema {
       rating: 4.9,
       reviewCount: 9,
       soldCount: 41,
-      specs: { Motor: '1100W Brushless DC', MaxHead: '120m', FlowRate: '4.5 m³/hr' },
+      specs: { Motor: '1100W Brushless DC', MaxHead: '120m', FlowRate: '4.5 mÂ³/hr' },
       createdAt: now,
     },
     {
@@ -497,7 +481,7 @@ function createSeedData(): DatabaseSchema {
       rating: 4.9,
       reviewCount: 29,
       soldCount: 680,
-      specs: { Packaging: '5L Food-Grade Seal', Storage: 'Chilled 4°C', Origin: 'Bula Iftin Cooperatives' },
+      specs: { Packaging: '5L Food-Grade Seal', Storage: 'Chilled 4Â°C', Origin: 'Bula Iftin Cooperatives' },
       createdAt: now,
     },
     {
@@ -550,7 +534,7 @@ function createSeedData(): DatabaseSchema {
       rating: 4.9,
       reviewCount: 14,
       soldCount: 142,
-      specs: { Breed: 'White Galla', AvgWeight: '32–38 kg', VetCert: 'CCPP & PPR Vaccinated' },
+      specs: { Breed: 'White Galla', AvgWeight: '32â€“38 kg', VetCert: 'CCPP & PPR Vaccinated' },
       createdAt: now,
     },
     {
@@ -559,7 +543,7 @@ function createSeedData(): DatabaseSchema {
       title: 'Chilled Halal Camel Meat Cuts (10kg Wholesale Box)',
       slug: 'chilled-halal-camel-meat-10kg',
       description:
-        'Vacuum-packed tender camel meat cuts from young Sankuri stock, chilled at 2°C for restaurants, butcheries, and institutions.',
+        'Vacuum-packed tender camel meat cuts from young Sankuri stock, chilled at 2Â°C for restaurants, butcheries, and institutions.',
       category: 'livestock-camel-milk',
       unit: '10kg box',
       unitPriceKes: 6800,
@@ -631,7 +615,7 @@ function createSeedData(): DatabaseSchema {
       rating: 4.8,
       reviewCount: 13,
       soldCount: 112,
-      specs: { Dimensions: '180cm × 75cm', Material: 'Breathable Medina Silk' },
+      specs: { Dimensions: '180cm Ã— 75cm', Material: 'Breathable Medina Silk' },
       createdAt: now,
     },
     {
@@ -683,7 +667,7 @@ function createSeedData(): DatabaseSchema {
       rating: 4.9,
       reviewCount: 11,
       soldCount: 74,
-      specs: { Size: '110cm × 70cm', Thickness: '8mm Plush Velvet' },
+      specs: { Size: '110cm Ã— 70cm', Thickness: '8mm Plush Velvet' },
       createdAt: now,
     },
 
@@ -906,7 +890,7 @@ function createSeedData(): DatabaseSchema {
     {
       id: 'prod-21',
       supplierId: 'sup-northeastern-cargo',
-      title: 'Nairobi–Garissa Express Lorry Freight (Per Tonne)',
+      title: 'Nairobiâ€“Garissa Express Lorry Freight (Per Tonne)',
       slug: 'nairobi-garissa-express-lorry-freight',
       description:
         'Overnight insured cargo consolidation from Eastleigh/Industrial Area Nairobi directly to Garissa Town warehouses.',
@@ -926,7 +910,7 @@ function createSeedData(): DatabaseSchema {
       rating: 4.8,
       reviewCount: 20,
       soldCount: 195,
-      specs: { TransitTime: '14–18 Hours', Route: 'Nairobi – Mwingi – Garissa', Insurance: 'Included' },
+      specs: { TransitTime: '14â€“18 Hours', Route: 'Nairobi â€“ Mwingi â€“ Garissa', Insurance: 'Included' },
       createdAt: now,
     },
     {
@@ -1004,7 +988,7 @@ function createSeedData(): DatabaseSchema {
       rating: 4.8,
       reviewCount: 7,
       soldCount: 29,
-      specs: { TempRange: '-5°C to +6°C', Capacity: '3,000 kg', GPS: 'Live Tracking' },
+      specs: { TempRange: '-5Â°C to +6Â°C', Capacity: '3,000 kg', GPS: 'Live Tracking' },
       createdAt: now,
     },
   ];
@@ -1016,7 +1000,7 @@ function createSeedData(): DatabaseSchema {
       userId: 'usr-customer-1',
       userName: 'Amina Abdullahi',
       rating: 5,
-      comment: 'Installed 6 panels at our Bula Iftin shop — consistent power even on dusty afternoons.',
+      comment: 'Installed 6 panels at our Bula Iftin shop â€” consistent power even on dusty afternoons.',
       createdAt: now,
     },
     {
@@ -1083,7 +1067,7 @@ function createSeedData(): DatabaseSchema {
       unit: '5L jerrycan',
       targetPriceKes: 800,
       deliveryZone: 'Garissa Town',
-      notes: 'Weekly supply for a café in Garissa Town starting Monday morning.',
+      notes: 'Weekly supply for a cafÃ© in Garissa Town starting Monday morning.',
       status: 'pending',
       createdAt: now,
       updatedAt: now,
@@ -1110,7 +1094,7 @@ function createSeedData(): DatabaseSchema {
           {
             productId: 'prod-5',
             title: 'Fresh Chilled Garissa Camel Milk (5L Jerrycan)',
-            image: '/uploads/seed/camel-milk-fresh.svg',
+            image: 'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=600&q=80',
             unit: '5L jerrycan',
             quantity: 10,
             unitPriceKes: 850,
@@ -1151,31 +1135,4 @@ function createSeedData(): DatabaseSchema {
   };
 }
 
-export async function getDb(): Promise<LowDbInstance> {
-  if (dbInstance) return dbInstance;
 
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  ensureSeedAssets(UPLOADS_DIR);
-
-  const defaultData: DatabaseSchema = {
-    users: [],
-    suppliers: [],
-    products: [],
-    reviews: [],
-    rfqs: [],
-    orders: [],
-    mpesaTransactions: [],
-    complaints: [],
-  };
-
-  const db = await JSONFilePreset<DatabaseSchema>(DB_PATH, defaultData);
-
-  if (db.data.users.length === 0 || db.data.products.length === 0) {
-    db.data = createSeedData();
-    await db.write();
-    console.log('[Suuqly DB] Auto-seeded 6+ Garissa suppliers, 24 products, and 4 demo accounts into server/data/db.json');
-  }
-
-  dbInstance = db;
-  return db;
-}
