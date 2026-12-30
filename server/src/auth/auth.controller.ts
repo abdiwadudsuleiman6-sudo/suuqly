@@ -17,6 +17,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import bcrypt from 'bcryptjs';
 import { randomUUID } from 'crypto';
 import { Model } from 'mongoose';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthPayload, CurrentUser, JwtAuthGuard, signToken } from '../common/auth.guard';
 import { stripMongo, SupplierEntity, UserEntity } from '../schemas';
 import { Address, CategorySlug, GarissaZone, Supplier, User } from '../types';
@@ -27,6 +28,7 @@ function sanitizeUser(user: User) {
   return safe;
 }
 
+@ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
   constructor(

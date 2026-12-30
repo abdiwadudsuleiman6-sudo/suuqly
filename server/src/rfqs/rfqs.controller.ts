@@ -12,6 +12,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
 import { Model } from 'mongoose';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthPayload, CurrentUser, JwtAuthGuard } from '../common/auth.guard';
 import {
   OrderEntity,
@@ -24,6 +25,8 @@ import {
 import { GarissaZone, Order, RFQ } from '../types';
 import { DEFAULT_PRODUCT_IMAGE, getDeliveryFeeForZone } from '../utils/pricing';
 
+@ApiTags('RFQs')
+@ApiBearerAuth()
 @Controller('rfqs')
 @UseGuards(JwtAuthGuard)
 export class RfqsController {

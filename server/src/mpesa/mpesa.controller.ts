@@ -11,10 +11,12 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../common/auth.guard';
 import { MpesaTransactionEntity, OrderEntity, stripMongo } from '../schemas';
 import { MpesaService } from './mpesa.service';
 
+@ApiTags('M-Pesa')
 @Controller('mpesa')
 export class MpesaController {
   constructor(

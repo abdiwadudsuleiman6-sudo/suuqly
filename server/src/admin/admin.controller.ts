@@ -12,6 +12,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
 import { Model } from 'mongoose';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthPayload, CurrentUser, JwtAuthGuard, Roles, RolesGuard } from '../common/auth.guard';
 import {
   ComplaintEntity,
@@ -24,6 +25,8 @@ import {
 } from '../schemas';
 import { Complaint, Order, Product, Supplier, User } from '../types';
 
+@ApiTags('Admin & Complaints')
+@ApiBearerAuth()
 @Controller()
 export class AdminController {
   constructor(

@@ -1,53 +1,95 @@
-# Suuqly – The Alibaba of Garissa & Northern Kenya
+# Suuqly — The Alibaba of Garissa & Northern Kenya
 
-**Your Marketplace. Your Community.**
+> **Your Marketplace. Your Community.**
 
-A multi‑vendor B2B & retail marketplace built for Garissa County, denominated in Kenyan Shillings (KES). The demo runs entirely locally – no cloud services required.
+## Problem Statement & SDG Alignment
 
----
+Small traders, pastoralists, and retail buyers across Garissa County and Northern Kenya rely on fragmented WhatsApp groups, informal brokers, and cash transactions without transparent bulk pricing, supplier verification, or reliable payment protection — **Suuqly** solves this with a unified, KES-denominated multi-vendor B2B & retail marketplace featuring verified local suppliers, bulk tier pricing, Request for Quotation (RFQ) workflows, and Safaricom M-Pesa Daraja Escrow.
 
-## Quick Start (Hackathon Demo)
-
-```bash
-# 1️⃣ Install all dependencies (root, server, client)
-npm run install:all
-
-# 2️⃣ Start the API (port 5000) and React app (port 5173)
-npm run dev
-```
-
-The frontend will be available at **http://localhost:5173**. The backend API runs on **http://localhost:5000**.
+This project advances **UN SDG 8 — Decent Work and Economic Growth (Target 8.3)**: *promote development-oriented policies that support productive activities, decent job creation, entrepreneurship, creativity, and innovation, and encourage the formalization and growth of micro-, small-, and medium-sized enterprises, including through access to financial services.*
 
 ---
 
-## 1‑Click Demo Login Accounts
+## Live Deployments
+
+- **Frontend (Netlify):** [https://suuqe.netlify.app/](https://suuqe.netlify.app/)
+- **Backend API (Render):** [https://suuqly.onrender.com](https://suuqly.onrender.com)
+- **Interactive Swagger API Docs:** [https://suuqly.onrender.com/api/docs](https://suuqly.onrender.com/api/docs)
+
+---
+
+## Demo Login Accounts
+
+Use these accounts on the login page (or via the **1-Click Demo Login Bar**) to explore each role:
 
 | Role | Email | Password |
-|------|-------|----------|
-| **Platform Admin** | `admin@suuqly.co.ke` | `Admin123!` |
-| **Verified Supplier 1** | `seller1@suuqly.co.ke` | `Seller123!` |
-| **Verified Supplier 2** | `seller2@suuqly.co.ke` | `Seller123!` |
+| :--- | :--- | :--- |
 | **Buyer / Customer** | `customer@suuqly.co.ke` | `Customer123!` |
-
-Use the **1‑Click Demo Login Bar** on the login page (or the homepage hero card) to switch roles instantly.
-
----
-
-## Configuration
-
-*Copy `.env.example` to `server/.env` if you wish to integrate real Safaricom M‑Pesa Daraja credentials.* Leaving the M‑Pesa keys empty keeps the app in **sandbox demo mode**, which is sufficient for the hackathon presentation.
+| **Verified Supplier (Solar & Hardware)** | `seller1@suuqly.co.ke` | `Seller123!` |
+| **Verified Supplier (Wholesale & Camel Dairy)** | `seller2@suuqly.co.ke` | `Seller123!` |
+| **Platform Admin** | `admin@suuqly.co.ke` | `Admin123!` |
 
 ---
 
-## Verifying the Demo
+## Run Locally in Under 15 Minutes
 
-1. After `npm run dev` finishes, open `http://localhost:5173`.
-2. Log in using any demo account.
-3. Browse products, add items to the cart, request a bulk quote, or manage a store as a supplier.
-4. The admin dashboard is reachable at `/admin` (e.g., `http://localhost:5173/admin`).
+### Prerequisites
+- **Node.js 18+** and **npm**
+- **MongoDB** running locally (`mongodb://127.0.0.1:27017/suuqly`) **or** a free MongoDB Atlas connection string
 
-All pages should load without errors and the API should respond successfully (check the terminal for any server logs).
+### 1. Clone and install dependencies
+```bash
+git clone https://github.com/abdiwadudsuleiman6-sudo/suuqly.git
+cd suuqly
+npm run install:all
+```
+
+### 2. Configure environment variables
+Copy the example environment file into `server/.env`:
+```bash
+# macOS / Linux
+cp server/.env.example server/.env
+
+# Windows (PowerShell)
+Copy-Item server/.env.example server/.env
+```
+Open `server/.env` and set your MongoDB URI and JWT secret:
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/suuqly
+JWT_SECRET=your-local-dev-secret
+CLIENT_URL=http://localhost:5173
+```
+*(Optional: Leave the `MPESA_*` variables empty to run automatically in **Daraja Sandbox Demo Mode**.)*
+
+### 3. Start both backend and frontend
+```bash
+npm run dev
+```
+On first startup against an empty MongoDB database, `SeedService` automatically seeds **7 Garissa suppliers**, **24 products**, **9 user accounts**, reviews, sample RFQs, and a sample order.
+
+- **React App:** [http://localhost:5173](http://localhost:5173)
+- **NestJS API:** [http://localhost:5000/api/health](http://localhost:5000/api/health)
+- **Swagger Docs:** [http://localhost:5000/api/docs](http://localhost:5000/api/docs)
 
 ---
 
-Enjoy exploring **Suuqly**!
+## Running Automated Tests
+
+```bash
+cd server
+
+# Jest unit tests (ProductsService pagination, filtering, reviews)
+npm test
+
+# End-to-end API test (Auth + RFQ + Order/M-Pesa workflow)
+npm run test:e2e
+```
+
+---
+
+## Tech Stack
+
+- **Frontend (`/client`):** React 18, Vite, TypeScript, Tailwind CSS, Lucide Icons, React Router
+- **Backend (`/server`):** NestJS 11, Mongoose 8 / MongoDB, JWT RBAC (`customer`, `seller`, `admin`), Swagger/OpenAPI (`@nestjs/swagger`), Multer image uploads
+- **Payments:** Safaricom M-Pesa Daraja STK Push (with automatic Sandbox Demo Mode fallback) + Cash on Delivery

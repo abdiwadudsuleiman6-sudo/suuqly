@@ -14,6 +14,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
 import { Model } from 'mongoose';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthPayload, CurrentUser, JwtAuthGuard, Roles, RolesGuard } from '../common/auth.guard';
 import {
   OrderEntity,
@@ -34,6 +35,8 @@ import {
 } from '../types';
 import { DEFAULT_PRODUCT_IMAGE, slugify } from '../utils/pricing';
 
+@ApiTags('Seller')
+@ApiBearerAuth()
 @Controller('seller')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('seller', 'admin')

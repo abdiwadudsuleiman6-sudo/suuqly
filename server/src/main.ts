@@ -4,6 +4,7 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { NestFactory } from '@nestjs/core';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { UPLOADS_DIR } from './upload/upload.controller';
 
@@ -29,9 +30,21 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
 
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('Suuqly API')
+    .setDescription(
+      'Multi-vendor B2B & retail marketplace API for Garissa & Northern Kenya (NestJS + MongoDB + M-Pesa Daraja Escrow).'
+    )
+    .setVersion('1.0.0')
+    .addBearerAuth()
+    .build();
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('api/docs', app, document);
+
   const port = Number(process.env.PORT || 5000);
   await app.listen(port);
   console.log(`[Suuqly Server] NestJS + MongoDB running on http://localhost:${port}`);
+  console.log(`[Suuqly Swagger] API Docs available at http://localhost:${port}/api/docs`);
 }
 
 bootstrap().catch((err) => {

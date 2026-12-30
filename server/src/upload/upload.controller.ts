@@ -11,11 +11,14 @@ import { randomUUID } from 'crypto';
 import fs from 'fs';
 import { diskStorage } from 'multer';
 import path from 'path';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../common/auth.guard';
 
 export const UPLOADS_DIR = path.resolve(__dirname, '../../uploads');
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
+@ApiTags('Upload')
+@ApiBearerAuth()
 @Controller('upload')
 export class UploadController {
   @Post()

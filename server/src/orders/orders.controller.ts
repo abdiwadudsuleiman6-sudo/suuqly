@@ -13,6 +13,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { randomUUID } from 'crypto';
 import { Model } from 'mongoose';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AuthPayload, CurrentUser, JwtAuthGuard } from '../common/auth.guard';
 import { MpesaService } from '../mpesa/mpesa.service';
 import {
@@ -29,6 +30,8 @@ import {
   getEffectiveUnitPrice,
 } from '../utils/pricing';
 
+@ApiTags('Orders')
+@ApiBearerAuth()
 @Controller('orders')
 @UseGuards(JwtAuthGuard)
 export class OrdersController {
